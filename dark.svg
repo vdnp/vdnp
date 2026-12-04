@@ -3,28 +3,28 @@
   <clipPath id="cardClip"><rect x="0" y="0" width="1180" height="360" rx="24"/></clipPath>
 
   <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#0EA5E9"><animate attributeName="stop-color" values="#0EA5E9;#22D3EE;#10B981;#0EA5E9" dur="8s" repeatCount="indefinite"/></stop>
-    <stop offset="50%" stop-color="#22D3EE"><animate attributeName="stop-color" values="#22D3EE;#10B981;#0EA5E9;#22D3EE" dur="8s" repeatCount="indefinite"/></stop>
-    <stop offset="100%" stop-color="#10B981"><animate attributeName="stop-color" values="#10B981;#0EA5E9;#22D3EE;#10B981" dur="8s" repeatCount="indefinite"/></stop>
+    <stop offset="0%" stop-color="#312E81"><animate attributeName="stop-color" values="#312E81;#6366F1;#7C3AED;#312E81" dur="8s" repeatCount="indefinite"/></stop>
+    <stop offset="50%" stop-color="#6366F1"><animate attributeName="stop-color" values="#6366F1;#7C3AED;#312E81;#6366F1" dur="8s" repeatCount="indefinite"/></stop>
+    <stop offset="100%" stop-color="#7C3AED"><animate attributeName="stop-color" values="#7C3AED;#312E81;#6366F1;#7C3AED" dur="8s" repeatCount="indefinite"/></stop>
   </linearGradient>
 
   <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.5"/>
-    <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#312E81" stop-opacity="0.5"/>
+    <stop offset="100%" stop-color="#312E81" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.4"/>
-    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#6366F1" stop-opacity="0.4"/>
+    <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
   </radialGradient>
   <radialGradient id="glowEmerald" cx="50%" cy="50%" r="50%">
-    <stop offset="0%" stop-color="#10B981" stop-opacity="0.35"/>
-    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.35"/>
+    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
   </radialGradient>
 
   <linearGradient id="borderShimmer" gradientUnits="userSpaceOnUse" x1="-300" y1="0" x2="100" y2="0">
-    <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0"/>
-    <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
-    <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    <stop offset="0%" stop-color="#312E81" stop-opacity="0"/>
+    <stop offset="50%" stop-color="#6366F1" stop-opacity="0.9"/>
+    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
     <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1480 0;0 0" dur="7s" repeatCount="indefinite"/>
   </linearGradient>
 
@@ -76,7 +76,7 @@
   <circle cx="68" cy="43" r="6" fill="#FFBD2E"/>
   <circle cx="88" cy="43" r="6" fill="#27C93F"/>
   <text x="590" y="47" text-anchor="middle" fill="#94A3B8" font-size="12" font-family="'Courier New',monospace">yigit@dev: ~</text>
-  <text x="1136" y="47" text-anchor="end" font-size="12" fill="#94A3B8">☀️ GÜNDÜZ</text>
+  <text x="1136" y="47" text-anchor="end" font-size="12" fill="#94A3B8">🌙 GECE</text>
 
   <text x="40" y="100" fill="#F8FAFC" font-size="20" font-weight="600" opacity="0">Hi 👋<animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.2s" fill="freeze"/></text>
   <text x="40" y="138" fill="#F8FAFC" font-size="29" font-weight="700" opacity="0">I'm Yiğit Enes Kaya<animate attributeName="opacity" values="0;1" dur="0.6s" begin="0.7s" fill="freeze"/></text>
@@ -85,19 +85,19 @@
 
   <g clip-path="url(#phraseClip0)">
     <text x="72" y="174" font-family="'Courier New',monospace" font-size="18" font-weight="600" fill="url(#accentGrad)">Full-Stack Developer</text>
-    <rect x="286" y="159" width="9" height="20" fill="#22D3EE"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="286" y="159" width="9" height="20" fill="#6366F1"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
   </g>
   <g clip-path="url(#phraseClip1)">
     <text x="72" y="174" font-family="'Courier New',monospace" font-size="18" font-weight="600" fill="url(#accentGrad)">Fleet Management Builder</text>
-    <rect x="318" y="159" width="9" height="20" fill="#22D3EE"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="318" y="159" width="9" height="20" fill="#6366F1"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
   </g>
   <g clip-path="url(#phraseClip2)">
     <text x="72" y="174" font-family="'Courier New',monospace" font-size="18" font-weight="600" fill="url(#accentGrad)">B2B2C Product Enthusiast</text>
-    <rect x="318" y="159" width="9" height="20" fill="#22D3EE"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="318" y="159" width="9" height="20" fill="#6366F1"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
   </g>
   <g clip-path="url(#phraseClip3)">
     <text x="72" y="174" font-family="'Courier New',monospace" font-size="18" font-weight="600" fill="url(#accentGrad)">Open Source Contributor</text>
-    <rect x="318" y="159" width="9" height="20" fill="#22D3EE"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="318" y="159" width="9" height="20" fill="#6366F1"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" repeatCount="indefinite"/></rect>
   </g>
 
   <line x1="40" y1="196" x2="560" y2="196" stroke="#94A3B8" stroke-opacity="0.15"/>
@@ -113,69 +113,69 @@
 
   <g font-family="'Courier New',monospace" font-size="12.5" font-weight="600">
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.35s" fill="freeze"/>
-      <rect x="600" y="112" width="63" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#22D3EE" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></rect>
+      <rect x="600" y="112" width="63" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#6366F1" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></rect>
       <text x="631.5" y="132" text-anchor="middle" fill="#F8FAFC">React</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.40s" fill="freeze"/>
-      <rect x="671" y="112" width="56" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#0EA5E9" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.4s" repeatCount="indefinite"/></rect>
+      <rect x="671" y="112" width="56" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#312E81" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.4s" repeatCount="indefinite"/></rect>
       <text x="699.0" y="132" text-anchor="middle" fill="#F8FAFC">Expo</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.45s" fill="freeze"/>
-      <rect x="735" y="112" width="98" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#10B981" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="2.8s" repeatCount="indefinite"/></rect>
+      <rect x="735" y="112" width="98" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#7C3AED" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="2.8s" repeatCount="indefinite"/></rect>
       <text x="784.0" y="132" text-anchor="middle" fill="#F8FAFC">JavaScript</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.50s" fill="freeze"/>
-      <rect x="841" y="112" width="56" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#22D3EE" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.2s" repeatCount="indefinite"/></rect>
+      <rect x="841" y="112" width="56" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#6366F1" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.2s" repeatCount="indefinite"/></rect>
       <text x="869.0" y="132" text-anchor="middle" fill="#F8FAFC">HTML</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.55s" fill="freeze"/>
-      <rect x="905" y="112" width="49" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#0EA5E9" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.6s" repeatCount="indefinite"/></rect>
+      <rect x="905" y="112" width="49" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#312E81" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.6s" repeatCount="indefinite"/></rect>
       <text x="929.5" y="132" text-anchor="middle" fill="#F8FAFC">CSS</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.60s" fill="freeze"/>
-      <rect x="600" y="152" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#10B981" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.1s" repeatCount="indefinite"/></rect>
+      <rect x="600" y="152" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#7C3AED" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.1s" repeatCount="indefinite"/></rect>
       <text x="635.0" y="172" text-anchor="middle" fill="#F8FAFC">Python</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.65s" fill="freeze"/>
-      <rect x="678" y="152" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#22D3EE" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="2.9s" repeatCount="indefinite"/></rect>
+      <rect x="678" y="152" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#6366F1" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="2.9s" repeatCount="indefinite"/></rect>
       <text x="713.0" y="172" text-anchor="middle" fill="#F8FAFC">Django</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.70s" fill="freeze"/>
-      <rect x="756" y="152" width="77" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#0EA5E9" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.3s" repeatCount="indefinite"/></rect>
+      <rect x="756" y="152" width="77" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#312E81" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.3s" repeatCount="indefinite"/></rect>
       <text x="794.5" y="172" text-anchor="middle" fill="#F8FAFC">ASP.NET</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.75s" fill="freeze"/>
-      <rect x="841" y="152" width="42" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#10B981" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.5s" repeatCount="indefinite"/></rect>
+      <rect x="841" y="152" width="42" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#7C3AED" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.5s" repeatCount="indefinite"/></rect>
       <text x="862.0" y="172" text-anchor="middle" fill="#F8FAFC">C#</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.80s" fill="freeze"/>
-      <rect x="891" y="152" width="98" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#22D3EE" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></rect>
+      <rect x="891" y="152" width="98" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#6366F1" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></rect>
       <text x="940.0" y="172" text-anchor="middle" fill="#F8FAFC">PostgreSQL</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.85s" fill="freeze"/>
-      <rect x="600" y="192" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#0EA5E9" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.2s" repeatCount="indefinite"/></rect>
+      <rect x="600" y="192" width="70" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#312E81" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.2s" repeatCount="indefinite"/></rect>
       <text x="635.0" y="212" text-anchor="middle" fill="#F8FAFC">SQLite</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.90s" fill="freeze"/>
-      <rect x="678" y="192" width="49" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#10B981" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="2.7s" repeatCount="indefinite"/></rect>
+      <rect x="678" y="192" width="49" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#7C3AED" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="2.7s" repeatCount="indefinite"/></rect>
       <text x="702.5" y="212" text-anchor="middle" fill="#F8FAFC">Git</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="2.95s" fill="freeze"/>
-      <rect x="735" y="192" width="63" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#22D3EE" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.4s" repeatCount="indefinite"/></rect>
+      <rect x="735" y="192" width="63" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#6366F1" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3.4s" repeatCount="indefinite"/></rect>
       <text x="766.5" y="212" text-anchor="middle" fill="#F8FAFC">Figma</text>
     </g>
     <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="3.00s" fill="freeze"/>
-      <rect x="806" y="192" width="76" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#0EA5E9" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></rect>
+      <rect x="806" y="192" width="76" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.05" stroke="#312E81" stroke-opacity="0.5"><animate attributeName="stroke-opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></rect>
       <text x="844.0" y="212" text-anchor="middle" fill="#F8FAFC">Postman</text>
     </g>
   </g>
 
   <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.5s" begin="3.1s" fill="freeze"/>
     <line x1="600" y1="238" x2="1140" y2="238" stroke="#94A3B8" stroke-opacity="0.15"/>
-    <image x="600" y="264" width="46" height="46" clip-path="url(#coverClip)" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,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"/>
+    <image x="600" y="264" width="46" height="46" clip-path="url(#coverClip)" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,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"/>
     
-    <text x="660" y="283" font-size="14" font-weight="700" fill="#F8FAFC">Yalnız Kalsın</text>
-    <text x="660" y="301" font-size="12.5" fill="#94A3B8">Hayko Cepkin</text>
+    <text x="660" y="283" font-size="14" font-weight="700" fill="#F8FAFC">Önümüz Yaz</text>
+    <text x="660" y="301" font-size="12.5" fill="#94A3B8">Simge</text>
   </g>
 </g>
 
