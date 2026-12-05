@@ -94,6 +94,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
 
+      # "Code city" skyline + this week / top repos / badges.
+      - name: Generate history cards
+        run: python scripts/generate_history_cards.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
+
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
@@ -104,7 +111,7 @@ jobs:
           commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
           commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           file_pattern: >-
-            bento.svg contrib.svg
+            bento.svg contrib.svg skyline.svg insights.svg
             dark.svg light.svg
             activity-dark.svg activity-light.svg
             working-on-dark.svg working-on-light.svg

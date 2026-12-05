@@ -56,6 +56,15 @@ otomatik güncellemeleri seriyi şişirmesin diye. Bot artık
 `github-actions[bot]` adına commit atar, yani bu commit'ler GitHub'ın kendi
 katkı grafiğinde de sayılmaz.
 
+### Kod şehri, haftalık özet, repolar ve başarımlar
+
+`scripts/generate_history_cards.py` iki kart üretir:
+
+- `skyline.svg`: son bir yılın her haftası bir bina (yükseklik = katkı).
+- `insights.svg`: bu hafta (geçen haftayla karşılaştırma), bu yılın en çok
+  commit atılan 5 reposu (private olanlar "gizli repo") ve 12 başarım rozeti.
+  Rozet kuralları `compute_badges` içinde: hedefi değiştirmek tek sayı.
+
 ## 3) Spotify "Şu An Dinliyorum" (opsiyonel)
 
 Bu artık üçüncü parti bir servise değil, doğrudan senin kendi Spotify

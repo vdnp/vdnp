@@ -7,6 +7,14 @@
 <br/>
 
 <p align="center">
+  <img alt="Kod şehri: her bina bir hafta" src="skyline.svg" width="100%">
+</p>
+
+<p align="center">
+  <img alt="Bu hafta, bu yılın repoları ve başarımlar" src="insights.svg" width="100%">
+</p>
+
+<p align="center">
   <img alt="Katkı takvimi ve seriler" src="contrib.svg" width="100%">
 </p>
 
