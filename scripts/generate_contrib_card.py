@@ -19,7 +19,7 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from generate_bento_card import THEMES, THEME_DAY, THEME_NIGHT, MODE, SANS, esc, fade, is_daytime
+from generate_bento_card import THEMES, THEME_DAY, THEME_NIGHT, MODE, SANS, esc, fade, is_daytime, sprite
 
 OUT_DIR = Path(__file__).resolve().parent.parent
 GITHUB_USERNAME = "vdnp"
@@ -94,6 +94,61 @@ def streaks(days):
         current += 1
         i -= 1
     return current, longest
+
+
+# small flying macaw (facing right) — the bento card's parrot, mid-flight
+PARROT_PAL = {"R": "#EF4444", "Y": "#FACC15", "B": "#3B82F6", "T": "#2563EB",
+              "b": "#F5F5F4", "d": "#44403C", "w": "#FFFFFF", "k": "#111111"}
+PARROT_UP = [
+    ".BB.......",
+    ".BBB..RRR.",
+    "..BBRRRwkb",
+    "TTRRRRRRbb",
+    "TT.YYRRR.d",
+    "T..YY.....",
+    "..........",
+]
+PARROT_DOWN = [
+    "..........",
+    "......RRR.",
+    "...RRRRwkb",
+    "TTRRRRRRbb",
+    "TT.BBRRR.d",
+    "T..BBB....",
+    ".....BB...",
+]
+FLY_CYCLE = 12.0      # seconds per loop
+FLY_SHARE = 0.7       # part of the loop spent crossing; the rest it's off-card
+FLY_START = 1.6       # wait for the calendar's fade-in first
+
+
+def flying_parrot(gx, grid_w, y, step, n_weeks, t):
+    """Parrot crossing the card + a column highlight that trails it."""
+    p = 4
+    x0, x1 = gx - 60, gx + grid_w + 30
+    out = []
+    # column glow, timed to the moment the parrot passes each week
+    for wi in range(n_weeks):
+        cx = gx + wi * step + step / 2
+        k = FLY_SHARE * (cx - x0 - 15) / (x1 - x0)
+        k0, k1, k2 = max(k - 0.01, 0.0001), k + 0.005, min(k + 0.05, 0.9999)
+        out.append(f'<rect x="{gx + wi * step - 2:.0f}" y="{y + 51}" width="{step:.0f}" height="{7 * step + 2}" rx="5" '
+                   f'fill="{t["c2"]}" opacity="0"><animate attributeName="opacity" '
+                   f'keyTimes="0;{k0:.4f};{k1:.4f};{k2:.4f};1" values="0;0;0.22;0;0" '
+                   f'dur="{FLY_CYCLE}s" begin="{FLY_START}s" repeatCount="indefinite"/></rect>')
+    up = sprite(PARROT_UP, PARROT_PAL, 0, 0, p)
+    down = sprite(PARROT_DOWN, PARROT_PAL, 0, 0, p)
+    bob = ";".join(f"{x0 + (x1 - x0) * i / 8:.0f} {y + (3 if i % 2 else 0)}" for i in range(9))
+    kt = ";".join(f"{FLY_SHARE * i / 8:.4f}" for i in range(9))
+    out.append(
+        f'<g transform="translate({x0} {y})">'
+        f'<animateTransform attributeName="transform" type="translate" values="{bob};{x1} {y}" '
+        f'keyTimes="{kt};1" dur="{FLY_CYCLE}s" begin="{FLY_START}s" repeatCount="indefinite"/>'
+        f'<g>{up}<animate attributeName="opacity" values="1;0" calcMode="discrete" dur="0.36s" repeatCount="indefinite"/></g>'
+        f'<g opacity="0">{down}<animate attributeName="opacity" values="0;1" calcMode="discrete" dur="0.36s" repeatCount="indefinite"/></g>'
+        f'</g>'
+    )
+    return out
 
 
 def fmt_date(d):
@@ -179,6 +234,21 @@ def build_svg(preset, days, removed):
             parts.append(f'<rect x="{gx + wi * step:.0f}" y="{gy + row * step}" width="{cell}" height="{cell}" rx="3.5" '
                          f'fill="{fill}" fill-opacity="{op:.2f}" opacity="0"><title>{fmt_date(d)} {d.year}: {c}</title>'
                          f'<animate attributeName="opacity" values="0;1" dur="0.3s" begin="{b:.2f}s" fill="freeze"/></rect>')
+
+    # pulsing ring on the busiest day
+    if best_d and best_c:
+        for wi, wk in enumerate(weeks):
+            if any(d == best_d for d, _ in wk):
+                bx = gx + wi * step
+                by = gy + ((best_d.weekday() + 1) % 7) * step
+                parts.append(f'<rect x="{bx - 3}" y="{by - 3}" width="{cell + 6}" height="{cell + 6}" rx="6" fill="none" '
+                             f'stroke="{t["tiles"][4]}" stroke-width="2" opacity="0">'
+                             f'<animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.6s" repeatCount="indefinite"/>'
+                             f'<animate attributeName="stroke-width" values="1;3;1" dur="1.8s" begin="1.6s" repeatCount="indefinite"/></rect>')
+                break
+
+    # the parrot flies just above the month labels
+    parts += flying_parrot(gx, grid_w, gy - 54, step, len(weeks), t)
 
     ly = gy + 7 * step + 24
     lx = gx + grid_w - 5 * (cell + 3) - 30
