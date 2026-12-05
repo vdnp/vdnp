@@ -1,9 +1,9 @@
 # Dynamic README — Kurulum
 
-Bu klasör `vdnp/vdnp` reponun kökünü birebir yansıtıyor — içindekileri
-doğrudan repona kopyalayabilir ya da klasörü olduğu gibi GitHub'ın
-"Upload files" sayfasına sürükleyebilirsin (`.github` klasörü için "yeni
-dosya oluştur" yöntemini kullanman daha garanti — ayrıca anlatıyorum).
+Profil README'si `scripts/` altındaki Python dosyalarıyla üretilen dört SVG
+karttan oluşuyor. `.github/workflows/dynamic-readme.yml` bunları Türkiye
+saatiyle 09:00–21:00 arası 3 saatte bir (ve `scripts/` değiştiğinde hemen)
+yeniden üretip `github-actions[bot]` adına commit'liyor.
 
 ## 1) Tek zorunlu adım: Actions'a yazma izni ver
 
@@ -11,59 +11,33 @@ Repo → **Settings → Actions → General → Workflow permissions** →
 **"Read and write permissions"** seçeneğini işaretle ve kaydet. Bu olmadan
 workflow ürettiği SVG'leri commit'leyemez.
 
-## 2) Otomatik üretilen 5 kart
+## 2) Kartlar
 
-Hepsi `scripts/` altındaki Python dosyalarıyla, GitHub'ın herkese açık REST
-API'sinden besleniyor. Rate limit için workflow'daki hazır `GITHUB_TOKEN`'ı
-otomatik kullanıyorlar — ekstra secret eklemene gerek yok (Spotify hariç,
-aşağıda anlatıyorum).
+| Dosya | Script | İçerik |
+|---|---|---|
+| `bento.svg` | `generate_bento_card.py` | README'nin üstündeki bento: tanıtım, piksel masa + papağan, çalıştıklarım, diller, Spotify, son aktivite, temel yetenekler |
+| `skyline.svg` | `generate_history_cards.py` | Kod şehri: son bir yılın her haftası bir bina (yükseklik = katkı) |
+| `insights.svg` | `generate_history_cards.py` | Bu hafta (geçen haftayla karşılaştırma), bu yılın en çok commit atılan 5 reposu, 12 başarım rozeti |
+| `contrib.svg` | `generate_contrib_card.py` | Katkı takvimi + toplam, şu anki/en uzun seri, en yoğun gün, uçan papağan |
 
-| Dosya                              | İçerik                                                          |
-|-------------------------------------|--------------------------------------------------------------------|
-| `dark/light.svg`                    | Hero: karşılama, dönen rol yazısı, skill etiketleri, Spotify şeridi |
-| `stats-dark/light.svg`              | Repo/yıldız/takipçi/PR/issue/fork sayıları (kendi ürettiğimiz, servis değil) |
-| `working-on-dark/light.svg`         | En son push ettiğin 3 public repo                                   |
-| `langs-dark/light.svg`              | Tüm public repoların dil dağılımı                                   |
-| `activity-dark/light.svg`           | Son commit/PR/star/fork hareketlerin, türüne göre renkli           |
+Ortak veri çekme kodu (dil, repo, aktivite, Spotify) `scripts/data.py`
+içinde. API'ye ulaşılamazsa kartlar çökmez: token geçersizse public veriye
+döner ve Actions'ta uyarı bırakır, katkı kartları da son iyi hallerini korur.
 
-Her biri API'ye ulaşamazsa çökmeden yerel bir yedek içeriğe düşer, workflow
-hiçbir zaman kırmızıya düşmez.
+Profil reposuna (`vdnp/vdnp`) yapılan commit'ler takvime, serilere ve
+repolara sayılmaz; bot'un otomatik güncellemeleri sonuçları şişirmesin diye.
 
-Renk paleti tüm kartlarda ortak ve sabit: `scripts/theme.py` içindeki
-`PALETTE` değerini (`aurora`, `ocean`, `sunset`) değiştirmen yeterli.
-
-Kartlar Türkiye saatiyle 09:00–21:00 arası 3 saatte bir, bir de `scripts/`
-altında bir dosya değiştiğinde güncellenir.
-
-### Bento kartı (README'de görünen)
-
-`bento.svg`, `scripts/generate_bento_card.py` ile üretilir ve diğer kartların
-verisini kullanır. Ayarlar script'in başında:
+### Ayarlar (`scripts/generate_bento_card.py` başında)
 
 - `THEME_DAY` / `THEME_NIGHT`: gündüz `pastel`, gece `midnight` (Türkiye
-  saati, `DAY_HOURS` = 08–20). Diğer temalar: `aurora`, `nord`, `sunset`, `terminal`.
-- `FEATURE`: sağ üst kutu. `pixel` (masa + papağan), `heatmap`, `terminal`,
-  `gif` (`assets/bento.gif` koyarsan).
+  saati, `DAY_HOURS` = 08–20). Bütün kartlar bu temayı izler. Diğer
+  temalar: `aurora`, `nord`, `sunset`, `terminal`.
+- `FEATURE`: bento'nun sağ üst kutusu. `pixel` (masa + papağan), `heatmap`,
+  `terminal`, `gif` (`assets/bento.gif` koyarsan).
 - `LANGS_STYLE`: `bars`, `donut`, `waffle`, `stacked`.
 - `CORE_SKILLS`: temel yetenekler listesi.
-
-### Katkı takvimi (`contrib.svg`)
-
-`scripts/generate_contrib_card.py` son bir yılın katkı takvimini, toplamı,
-şu anki/en uzun seriyi, en yoğun günü ve en aktif hafta gününü çizer.
-Profil reposuna (`vdnp/vdnp`) yapılan commit'ler hesaba katılmaz; bot'un
-otomatik güncellemeleri seriyi şişirmesin diye. Bot artık
-`github-actions[bot]` adına commit atar, yani bu commit'ler GitHub'ın kendi
-katkı grafiğinde de sayılmaz.
-
-### Kod şehri, haftalık özet, repolar ve başarımlar
-
-`scripts/generate_history_cards.py` iki kart üretir:
-
-- `skyline.svg`: son bir yılın her haftası bir bina (yükseklik = katkı).
-- `insights.svg`: bu hafta (geçen haftayla karşılaştırma), bu yılın en çok
-  commit atılan 5 reposu (private olanlar "gizli repo") ve 12 başarım rozeti.
-  Rozet kuralları `compute_badges` içinde: hedefi değiştirmek tek sayı.
+- Rozet kuralları `generate_history_cards.py` içindeki `compute_badges`
+  fonksiyonunda; her hedef tek bir sayı.
 
 ## 3) Spotify "Şu An Dinliyorum" (opsiyonel)
 
@@ -95,23 +69,21 @@ kurulum gerekiyor:
 4. Repo → **Settings → Secrets and variables → Actions** → şu üç secret'ı
    ekle: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`.
 
-Bu üçü yoksa hero kartında sadece "Spotify henüz bağlanmadı" yazar, hiçbir
+Bu üçü yoksa bento'daki Spotify kutusunda "Spotify bağlı değil" yazar, hiçbir
 şey bozulmaz — istediğin zaman kurabilirsin.
 
-## 4) Private repoları dahil etmek (opsiyonel)
+## 4) Private repoları dahil etmek (opsiyonel ama önerilir)
 
-Varsayılan `GITHUB_TOKEN` sadece bu reponun kendisini görebiliyor, private
-repolarına erişemiyor. İstersen **stats**, **dil dağılımı** ve **canlı
-aktivite** kartlarına private repolarını da dahil edebilirsin:
+Varsayılan `GITHUB_TOKEN` sadece bu reponun kendisini görebiliyor. Bir
+`PRIVATE_REPO_PAT` eklersen private repoların da dil dağılımına, aktiviteye,
+katkı takvimine ve "bu yılın repoları"na dahil olur:
 
-- Stats/dil kartlarında sadece toplam sayı/dil oranına katkı olarak sayılır,
-  isim hiçbir zaman gösterilmez.
-- Aktivite kartında private bir repoya push/PR/issue attığında satır
-  görünür ama repo adı (ve PR/issue başlığı) **"gizli repo"** olarak
-  maskelenir — gerçek isim veya içerik hiçbir zaman yazılmaz, sadece bir
-  hareket olduğu bilgisi.
+- Dil dağılımında ve sayılarda sadece toplama katkı olarak sayılır.
+- Aktivitede ve repo listesinde private repo adı (ve PR/issue başlığı)
+  her zaman **"gizli repo"** olarak maskelenir — gerçek isim veya içerik
+  hiçbir zaman yazılmaz.
 
-"Şu an çalıştıklarım" kartı hâlâ yalnızca public repolardan besleniyor.
+"Üzerinde çalıştıklarım" kutusu yalnızca public repolardan beslenir.
 
 1. https://github.com/settings/tokens?type=beta → **Generate new token**
    (Fine-grained token).
@@ -126,8 +98,9 @@ aktivite** kartlarına private repolarını da dahil edebilirsin:
 6. Repo → **Settings → Secrets and variables → Actions** → yeni secret:
    `PRIVATE_REPO_PAT` adıyla ekle, değerine token'ı yapıştır.
 
-Bu secret yoksa iki kart da sorunsuz şekilde sadece public verinle çalışmaya
-devam eder — hiçbir şey kırılmaz.
+Fine-grained token'ların süresi dolar. Dolduğunda kartlar public veriyle
+çalışmaya devam eder ve Actions çıktısında `GH_PAT ile ... alınamadı`
+uyarısı görürsün; yeni token oluşturup secret'ı güncellemen yeterli.
 
 ## 5) Ziyaretçi sayacı
 

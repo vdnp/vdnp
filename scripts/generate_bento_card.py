@@ -13,8 +13,8 @@ single bento.svg. Switchable (defaults below, or CLI flags):
                | terminal (typed shell session) | gif (assets/bento.gif)
   LANGS_STYLE  donut | bars | waffle | stacked
 
-Data comes from the other card scripts' fetch functions, so there's a single
-source of truth for each API call and its fallbacks.
+Data comes from scripts/data.py (shared with the other cards), so each API
+call and its fallbacks live in one place.
 
 Run manually:  python scripts/generate_bento_card.py [--time night --feature heatmap --langs donut]
 Run by CI:     see .github/workflows/dynamic-readme.yml
@@ -28,10 +28,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from generate_languages_card import fetch_language_totals, top_languages, LANG_COLORS
-from generate_projects_card import fetch_repos
-from generate_activity_card import fetch_events, KIND_STYLE
-from generate_hero_card import fetch_spotify
+from data import (fetch_language_totals, top_languages, LANG_COLORS, fetch_repos,
+                  fetch_events, KIND_STYLE, fetch_spotify)
 
 OUT_DIR = Path(__file__).resolve().parent.parent
 GITHUB_USERNAME = "vdnp"

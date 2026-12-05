@@ -27,7 +27,7 @@ from pathlib import Path
 from generate_bento_card import (THEMES, THEME_DAY, THEME_NIGHT, MODE, SANS, LOCAL_TZ,
                                  esc, clip, fade, sprite, is_daytime)
 from generate_contrib_card import fetch_calendar, streaks, gql, EXCLUDE_REPO, GITHUB_USERNAME, MONTHS_TR
-from generate_languages_card import fetch_language_totals, top_languages, LANG_COLORS
+from data import fetch_language_totals, top_languages, LANG_COLORS
 
 OUT_DIR = Path(__file__).resolve().parent.parent
 W = 1180

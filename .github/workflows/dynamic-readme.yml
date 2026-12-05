@@ -29,54 +29,11 @@ jobs:
         with:
           python-version: "3.11"
 
-      # Hero card (dark.svg / light.svg): greeting, role rotation, skills +
-      # a live "Şu An Dinliyorum" Spotify strip. Spotify secrets are
-      # optional — falls back to "not connected" if unset (see SETUP.md).
-      - name: Generate hero card
-        run: python scripts/generate_hero_card.py
-        env:
-          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
-
-      # Regenerates activity-dark.svg / activity-light.svg. GH_PAT is optional:
-      # if set, private-repo pushes/PRs/issues show up too but with the repo
-      # name (and PR/issue title) masked as "gizli repo" — never the real name.
-      - name: Generate live activity card
-        run: python scripts/generate_activity_card.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
-
-      # Pulls your most-recently-pushed public repos — regenerates working-on-dark.svg / working-on-light.svg
-      - name: Generate "currently working on" card
-        run: python scripts/generate_projects_card.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      # Sums /languages across all repos — regenerates langs-dark.svg / langs-light.svg.
-      # GH_PAT is optional: if set (fine-grained PAT, own account only), private
-      # repos are included in the language mix too. Never used by the activity
-      # or "working on" cards, so no private push timing is ever exposed.
-      - name: Generate language breakdown card
-        run: python scripts/generate_languages_card.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
-
-      # Stars/repos/followers/PRs/issues/forks via REST + Search API —
-      # regenerates stats-dark.svg / stats-light.svg (no third-party service).
-      # Same optional GH_PAT as above, to also count private repos.
-      - name: Generate GitHub stats card
-        run: python scripts/generate_stats_card.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
-
-      # The bento grid README.md shows: one SVG with intro, pixel-art scene,
+      # The bento grid at the top of README.md: intro, pixel-art scene,
       # working-on, languages, Spotify, activity and core skills. Theme
       # follows Türkiye time (pastel by day, midnight at night).
-      # The separate cards above are still generated, so switching back is easy.
+      # GH_PAT is optional: with it, private repos count towards languages
+      # and activity (private repo names are always masked as "gizli repo").
       - name: Generate bento card
         run: python scripts/generate_bento_card.py
         env:
@@ -104,7 +61,7 @@ jobs:
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh bento & profile cards"
+          commit_message: "chore: refresh profile cards"
           # Without this the action commits as the workflow's actor (you), so
           # every refresh counted as your contribution and faked a daily streak.
           commit_user_name: github-actions[bot]
@@ -112,8 +69,3 @@ jobs:
           commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           file_pattern: >-
             bento.svg contrib.svg skyline.svg insights.svg
-            dark.svg light.svg
-            activity-dark.svg activity-light.svg
-            working-on-dark.svg working-on-light.svg
-            langs-dark.svg langs-light.svg
-            stats-dark.svg stats-light.svg
