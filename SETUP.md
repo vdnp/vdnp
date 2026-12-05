@@ -24,10 +24,16 @@ aşağıda anlatıyorum).
 | `stats-dark/light.svg`              | Repo/yıldız/takipçi/PR/issue/fork sayıları (kendi ürettiğimiz, servis değil) |
 | `working-on-dark/light.svg`         | En son push ettiğin 3 public repo                                   |
 | `langs-dark/light.svg`              | Tüm public repoların dil dağılımı                                   |
-| `activity-dark/light.svg`           | Son commit/PR/star/fork hareketlerin + güne göre renk paleti        |
+| `activity-dark/light.svg`           | Son commit/PR/star/fork hareketlerin, türüne göre renkli           |
 
 Her biri API'ye ulaşamazsa çökmeden yerel bir yedek içeriğe düşer, workflow
 hiçbir zaman kırmızıya düşmez.
+
+Renk paleti tüm kartlarda ortak ve sabit: `scripts/theme.py` içindeki
+`PALETTE` değerini (`aurora`, `ocean`, `sunset`) değiştirmen yeterli.
+
+Kartlar Türkiye saatiyle 09:00–21:00 arası 3 saatte bir, bir de `scripts/`
+altında bir dosya değiştiğinde güncellenir.
 
 ## 3) Spotify "Şu An Dinliyorum" (opsiyonel)
 

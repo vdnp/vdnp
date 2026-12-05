@@ -19,32 +19,12 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from theme import ACCENTS
+
 GITHUB_USERNAME = "vdnp"
 OUT_DIR = Path(__file__).resolve().parent.parent
 MAX_EVENTS = 5
-LOCAL_UTC_OFFSET = 3  # Europe/Istanbul, no DST since 2016
 
-# Accent palette shifts with the time of day (Türkiye local time) so the
-# card's glow/border/text-gradient colors read like the sky outside —
-# indigo at night, sunrise oranges in the morning, bright sky blues at
-# midday, sunset pinks in the evening. Base background/panel/text stay the
-# same as the hero card; only the 3 accent hues + a header label change.
-TIME_PALETTES = [
-    # (start_hour, end_hour, key, label, emoji, c1, c2, c3)
-    (0, 6, "night", "GECE", "🌙", "#312E81", "#6366F1", "#7C3AED"),
-    (6, 11, "morning", "SABAH", "🌅", "#F97316", "#FBBF24", "#EC4899"),
-    (11, 17, "day", "GÜNDÜZ", "☀️", "#0EA5E9", "#22D3EE", "#10B981"),
-    (17, 22, "evening", "AKŞAM", "🌆", "#F97316", "#EC4899", "#8B5CF6"),
-    (22, 24, "night", "GECE", "🌙", "#312E81", "#6366F1", "#7C3AED"),
-]
-
-
-def get_time_bucket():
-    local_hour = (datetime.now(timezone.utc).hour + LOCAL_UTC_OFFSET) % 24
-    for start, end, key, label, emoji, c1, c2, c3 in TIME_PALETTES:
-        if start <= local_hour < end:
-            return dict(key=key, label=label, emoji=emoji, c1=c1, c2=c2, c3=c3)
-    return dict(key="day", label="GÜNDÜZ", emoji="☀️", c1="#0EA5E9", c2="#22D3EE", c3="#10B981")
 
 FALLBACK_EVENTS = [
     ("push", "React Native + Django ile filo yönetim platformu üzerinde çalışıyor", ""),
@@ -85,17 +65,28 @@ def describe(event, private_repos):
     ts = relative_time(event.get("created_at", ""))
 
     if kind == "PushEvent":
-        n = len(payload.get("commits", []) or [])
-        n = n or 1
-        return "push", f"{n} commit push edildi → {display_repo}", ts
+        # GitHub's events API no longer ships the commit list / size, so the
+        # count is only shown when present; otherwise just name the branch.
+        n = payload.get("size") or len(payload.get("commits", []) or [])
+        branch = (payload.get("ref") or "").removeprefix("refs/heads/")
+        what = f"{n} commit push edildi" if n else "push edildi"
+        where = display_repo if (is_priv or not branch) else f"{repo} ({branch})"
+        return "push", f"{what} → {where}", ts
     if kind == "PullRequestEvent":
         action = payload.get("action", "opened")
-        verb = {"opened": "PR açıldı", "closed": "PR kapatıldı", "reopened": "PR yeniden açıldı"}.get(action, f"PR {action}")
+        pr = payload.get("pull_request", {})
+        if action == "closed" and pr.get("merged"):
+            action = "merged"
+        verb = {
+            "opened": "PR açıldı", "closed": "PR kapatıldı", "reopened": "PR yeniden açıldı",
+            "merged": "PR merge edildi",
+        }.get(action, f"PR {action}")
         if is_priv:
             return "pr", f"{verb} → {display_repo}", ts
-        pr = payload.get("pull_request", {})
         title = (pr.get("title") or "")[:42]
-        return "pr", f"{verb}: {title} → {repo}", ts
+        number = payload.get("number") or pr.get("number")
+        label = f"{verb}: {title}" if title else (f"{verb} #{number}" if number else verb)
+        return "pr", f"{label} → {repo}", ts
     if kind == "WatchEvent":
         return "star", f"yıldızlandı → {display_repo}", ts
     if kind == "CreateEvent":
@@ -106,7 +97,8 @@ def describe(event, private_repos):
         if is_priv:
             return "issue", f"issue {action} → {display_repo}", ts
         title = (payload.get("issue", {}).get("title") or "")[:42]
-        return "issue", f"issue {action}: {title} → {repo}", ts
+        label = f"issue {action}: {title}" if title else f"issue {action}"
+        return "issue", f"{label} → {repo}", ts
     if kind == "ForkEvent":
         return "fork", f"fork edildi → {display_repo}", ts
     if kind == "ReleaseEvent":
@@ -144,36 +136,59 @@ def fetch_private_repo_names(pat):
         return set()
 
 
-def fetch_events():
-    pat = os.environ.get("GH_PAT")
-    try:
-        if pat:
-            # Authenticated as the user themselves: /events (no /public
-            # suffix) includes their private-repo activity too.
-            events = get_json(f"https://api.github.com/users/{GITHUB_USERNAME}/events?per_page=30", token=pat)
-            private_repos = fetch_private_repo_names(pat)
-        else:
-            events = get_json(f"https://api.github.com/users/{GITHUB_USERNAME}/events/public?per_page=30")
-            private_repos = set()
+def _fetch_events(pat):
+    if pat:
+        # Authenticated as the user themselves: /events (no /public
+        # suffix) includes their private-repo activity too.
+        events = get_json(f"https://api.github.com/users/{GITHUB_USERNAME}/events?per_page=30", token=pat)
+        private_repos = fetch_private_repo_names(pat)
+    else:
+        events = get_json(f"https://api.github.com/users/{GITHUB_USERNAME}/events/public?per_page=30")
+        private_repos = set()
 
-        out = []
-        for e in events:
-            desc = describe(e, private_repos)
-            if desc:
-                out.append(desc)
-            if len(out) >= MAX_EVENTS:
-                break
+    out = []
+    for e in events:
+        desc = describe(e, private_repos)
+        if desc:
+            out.append(desc)
+        if len(out) >= MAX_EVENTS:
+            break
+    return out
+
+
+def fetch_events():
+    # An expired/revoked PAT falls back to public events instead of the
+    # static placeholder list, and leaves a warning on the Actions run.
+    pat = os.environ.get("GH_PAT")
+    if pat:
+        try:
+            out = _fetch_events(pat)
+            if out:
+                return out
+        except Exception as e:
+            print(f"::warning::GH_PAT ile aktivite alınamadı ({e}) — token süresi dolmuş olabilir, public event'lere dönülüyor")
+    try:
+        out = _fetch_events(None)
         if out:
             return out
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"::warning::Aktivite alınamadı ({e})")
     return FALLBACK_EVENTS
 
 
-DOT_COLOR = {
-    "push": "c2", "pr": "c1", "star": "c3", "create": "c1",
-    "issue": "c2", "fork": "c3", "release": "c1",
-    "focus": "c2", "build": "c3",
+# Each event type has its own color + short tag (GitHub-ish: pushes green,
+# PRs purple, stars yellow …) so the feed isn't one flat hue.
+KIND_STYLE = {
+    # kind: (tag, dark color, light color)
+    "push":    ("PUSH",    "#34D399", "#059669"),
+    "pr":      ("PR",      "#A78BFA", "#7C3AED"),
+    "star":    ("STAR",    "#FBBF24", "#D97706"),
+    "create":  ("NEW",     "#38BDF8", "#0284C7"),
+    "issue":   ("ISSUE",   "#FB7185", "#E11D48"),
+    "fork":    ("FORK",    "#FB923C", "#EA580C"),
+    "release": ("RELEASE", "#F472B6", "#DB2777"),
+    "focus":   ("FOCUS",   "#38BDF8", "#0284C7"),
+    "build":   ("BUILD",   "#34D399", "#059669"),
 }
 
 THEMES = {
@@ -192,9 +207,9 @@ THEMES = {
 }
 
 
-def build_svg(theme_name, events, bucket):
+def build_svg(theme_name, events):
     t = dict(THEMES[theme_name])
-    t["c1"], t["c2"], t["c3"] = bucket["c1"], bucket["c2"], bucket["c3"]
+    t.update(ACCENTS[theme_name])
     w = 1180
     row_h = 32
     h = 96 + len(events) * row_h + 20
@@ -203,11 +218,13 @@ def build_svg(theme_name, events, bucket):
     for i, (kind, text, ts) in enumerate(events):
         y = 88 + i * row_h
         begin = 0.25 + i * 0.22
-        color = t[DOT_COLOR.get(kind, "c2")]
+        tag, dark_c, light_c = KIND_STYLE.get(kind, ("•", t["c2"], t["c2"]))
+        color = dark_c if theme_name == "dark" else light_c
         rows.append(
             f'  <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="{begin:.2f}s" fill="freeze"/>\n'
-            f'    <circle cx="44" cy="{y - 5}" r="4" fill="{color}"/>\n'
-            f'    <text x="60" y="{y}" font-size="14" fill="{t["text"]}">{esc(text)}</text>\n'
+            f'    <rect x="40" y="{y - 15}" width="66" height="20" rx="10" fill="{color}" fill-opacity="0.14"/>\n'
+            f'    <text x="73" y="{y - 1}" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" fill="{color}">{tag}</text>\n'
+            f'    <text x="122" y="{y}" font-size="14" fill="{t["text"]}">{esc(text)}</text>\n'
             + (f'    <text x="{w - 44}" y="{y}" text-anchor="end" font-size="12" fill="{t["muted"]}">{esc(ts)}</text>\n' if ts else '')
             + '  </g>'
         )
@@ -247,7 +264,6 @@ def build_svg(theme_name, events, bucket):
     <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
   </circle>
   <text x="60" y="43" font-size="11" letter-spacing="2" fill="{t['muted']}">LIVE ACTIVITY · github.com/{GITHUB_USERNAME}</text>
-  <text x="{w - 44}" y="43" text-anchor="end" font-size="12" fill="{t['muted']}">{bucket['emoji']} {bucket['label']}</text>
 {chr(10).join(rows)}
 </g>
 <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="23" fill="none" stroke="{t['outer_stroke']}" stroke-opacity="{t['outer_op']}"/>
@@ -257,12 +273,11 @@ def build_svg(theme_name, events, bucket):
 
 def main():
     events = fetch_events()
-    bucket = get_time_bucket()
     for theme in ("dark", "light"):
-        svg = build_svg(theme, events, bucket)
+        svg = build_svg(theme, events)
         out_path = OUT_DIR / f"activity-{theme}.svg"
         out_path.write_text(svg, encoding="utf-8")
-        print(f"wrote {out_path} ({len(events)} events, {bucket['emoji']} {bucket['label']})")
+        print(f"wrote {out_path} ({len(events)} events)")
 
 
 if __name__ == "__main__":

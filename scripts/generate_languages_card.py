@@ -13,27 +13,15 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from theme import ACCENTS
+
 GITHUB_USERNAME = "vdnp"
 OUT_DIR = Path(__file__).resolve().parent.parent
 MAX_LANGS = 7
-LOCAL_UTC_OFFSET = 3  # Europe/Istanbul, no DST since 2016
+# Half-width card, shown side by side with the "working on" card in
+# README.md — both use the same size so the two line up.
+CARD_W, CARD_H = 580, 248
 
-# Shared across every card so the whole profile shifts hue together.
-TIME_PALETTES = [
-    (0, 6, "night", "GECE", "🌙", "#312E81", "#6366F1", "#7C3AED"),
-    (6, 11, "morning", "SABAH", "🌅", "#F97316", "#FBBF24", "#EC4899"),
-    (11, 17, "day", "GÜNDÜZ", "☀️", "#0EA5E9", "#22D3EE", "#10B981"),
-    (17, 22, "evening", "AKŞAM", "🌆", "#F97316", "#EC4899", "#8B5CF6"),
-    (22, 24, "night", "GECE", "🌙", "#312E81", "#6366F1", "#7C3AED"),
-]
-
-
-def get_time_bucket():
-    local_hour = (datetime.now(timezone.utc).hour + LOCAL_UTC_OFFSET) % 24
-    for start, end, key, label, emoji, c1, c2, c3 in TIME_PALETTES:
-        if start <= local_hour < end:
-            return dict(key=key, label=label, emoji=emoji, c1=c1, c2=c2, c3=c3)
-    return dict(key="day", label="GÜNDÜZ", emoji="☀️", c1="#0EA5E9", c2="#22D3EE", c3="#10B981")
 
 # GitHub linguist-style colors for common languages; unknown languages fall
 # back to a neutral grey so the bar never breaks.
@@ -65,34 +53,47 @@ def get_json(url, token=None):
         return json.loads(r.read().decode("utf-8"))
 
 
+def _fetch_language_totals(pat):
+    if pat:
+        repos = get_json(
+            "https://api.github.com/user/repos?affiliation=owner&per_page=100&visibility=all",
+            token=pat,
+        )
+    else:
+        repos = get_json(
+            f"https://api.github.com/users/{GITHUB_USERNAME}/repos?type=owner&per_page=100"
+        )
+    totals = {}
+    for repo in repos:
+        if repo.get("fork") or repo.get("archived") or repo.get("size", 0) == 0:
+            continue
+        try:
+            langs = get_json(repo["languages_url"], token=pat)
+        except Exception:
+            continue
+        for lang, byte_count in langs.items():
+            totals[lang] = totals.get(lang, 0) + byte_count
+    return totals
+
+
 def fetch_language_totals():
     # Optional personal token (repo scope, own account only) — if set, we
     # also sum languages across private repos. Never used for the activity
     # feed, so no private push timing ever leaks.
+    # An expired/revoked PAT falls back to public repos instead of an empty card.
     pat = os.environ.get("GH_PAT")
-    totals = {}
+    if pat:
+        try:
+            totals = _fetch_language_totals(pat)
+            if totals:
+                return totals, True
+        except Exception as e:
+            print(f"::warning::GH_PAT ile dil verisi alınamadı ({e}) — token süresi dolmuş olabilir, public repolara dönülüyor")
     try:
-        if pat:
-            repos = get_json(
-                "https://api.github.com/user/repos?affiliation=owner&per_page=100&visibility=all",
-                token=pat,
-            )
-        else:
-            repos = get_json(
-                f"https://api.github.com/users/{GITHUB_USERNAME}/repos?type=owner&per_page=100"
-            )
-        for repo in repos:
-            if repo.get("fork") or repo.get("archived") or repo.get("size", 0) == 0:
-                continue
-            try:
-                langs = get_json(repo["languages_url"], token=pat)
-            except Exception:
-                continue
-            for lang, byte_count in langs.items():
-                totals[lang] = totals.get(lang, 0) + byte_count
-    except Exception:
-        return {}, bool(pat)
-    return totals, bool(pat)
+        return _fetch_language_totals(None), False
+    except Exception as e:
+        print(f"::warning::Dil verisi alınamadı ({e})")
+        return {}, False
 
 
 def top_languages(totals):
@@ -103,8 +104,9 @@ def top_languages(totals):
     top = ranked[:MAX_LANGS]
     other_bytes = sum(v for _, v in ranked[MAX_LANGS:])
     result = [(name, bytes_ / total_bytes * 100) for name, bytes_ in top]
-    if other_bytes > 0:
-        result.append(("Diğer", other_bytes / total_bytes * 100))
+    other_pct = other_bytes / total_bytes * 100
+    if other_pct >= 0.1:  # don't show a "0.0%" row
+        result.append(("Diğer", other_pct))
     return result
 
 
@@ -120,23 +122,23 @@ THEMES = {
 }
 
 
-def build_svg(theme_name, langs, bucket, include_private=False):
+def build_svg(theme_name, langs, include_private=False):
     t = dict(THEMES[theme_name])
-    t["c1"], t["c2"], t["c3"] = bucket["c1"], bucket["c2"], bucket["c3"]
-    w = 1180
-    bar_x, bar_y, bar_w, bar_h = 42, 76, w - 84, 22
+    t.update(ACCENTS[theme_name])
+    w, h = CARD_W, CARD_H
+    bar_x, bar_y, bar_w, bar_h = 42, 64, w - 84, 14
 
     if not langs:
         body = (
-            f'  <text x="{w/2}" y="{bar_y + 16}" text-anchor="middle" font-size="13" '
+            f'  <text x="{w/2}" y="{h/2 + 4}" text-anchor="middle" font-size="13" '
             f'fill="{t["muted"]}">Dil istatistikleri güncelleniyor…</text>'
         )
-        h = 140
     else:
         segments = []
         legend = []
         x = bar_x
-        cols = 4
+        cols = 2
+        col_w = bar_w / cols
         for i, (name, pct) in enumerate(langs):
             seg_w = bar_w * (pct / 100)
             color = LANG_COLORS.get(name, t["other_color"])
@@ -147,21 +149,27 @@ def build_svg(theme_name, langs, bucket, include_private=False):
             )
             x += seg_w
 
-            col = i % cols
-            row = i // cols
-            lx = bar_x + col * ((bar_w) / cols)
-            ly = bar_y + bar_h + 34 + row * 26
+            col = i // 4          # fill the left column first, then the right
+            row = i % 4
+            lx = bar_x + col * col_w
+            ly = bar_y + bar_h + 40 + row * 32
+            rx = lx + col_w - 24  # right edge of this column's mini bar
+            mini_w = (col_w - 24 - 18) * (pct / 100)
             legend.append(
                 f'  <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="{begin + 0.15:.2f}s" fill="freeze"/>\n'
-                f'    <rect x="{lx:.1f}" y="{ly - 11}" width="11" height="11" rx="3" fill="{color}"/>\n'
-                f'    <text x="{lx + 18:.1f}" y="{ly - 1}" font-size="12.5" fill="{t["text"]}">{esc(name)} <tspan fill="{t["muted"]}">{pct:.1f}%</tspan></text>\n'
+                f'    <circle cx="{lx + 5:.1f}" cy="{ly - 5}" r="5" fill="{color}"/>\n'
+                f'    <text x="{lx + 18:.1f}" y="{ly}" font-size="13" font-weight="600" fill="{t["text"]}">{esc(name)}</text>\n'
+                f'    <text x="{rx:.1f}" y="{ly}" text-anchor="end" font-size="12.5" fill="{t["muted"]}">{pct:.1f}%</text>\n'
+                f'    <rect x="{lx + 18:.1f}" y="{ly + 7}" width="{col_w - 42:.1f}" height="3" rx="1.5" fill="{t["track"]}" fill-opacity="{t["track_op"]}"/>\n'
+                f'    <rect x="{lx + 18:.1f}" y="{ly + 7}" width="0" height="3" rx="1.5" fill="{color}">'
+                f'<animate attributeName="width" values="0;{max(mini_w, 2):.1f}" dur="0.7s" begin="{begin + 0.2:.2f}s" fill="freeze"/></rect>\n'
                 '  </g>'
             )
-        rows_count = (len(langs) + cols - 1) // cols
-        h = bar_y + bar_h + 34 + rows_count * 26 + 20
         body = (
-            f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="11" fill="{t["track"]}" fill-opacity="{t["track_op"]}"/>\n'
-            + "\n".join(segments) + "\n" + "\n".join(legend)
+            f'  <clipPath id="barClip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7"/></clipPath>\n'
+            f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" fill="{t["track"]}" fill-opacity="{t["track_op"]}"/>\n'
+            f'  <g clip-path="url(#barClip)">\n' + "\n".join(segments) + "\n  </g>\n"
+            + "\n".join(legend)
         )
 
     return f'''<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif">
@@ -176,15 +184,15 @@ def build_svg(theme_name, langs, bucket, include_private=False):
     <stop offset="0%" stop-color="{t['c1']}" stop-opacity="0"/>
     <stop offset="50%" stop-color="{t['c2']}" stop-opacity="0.9"/>
     <stop offset="100%" stop-color="{t['c3']}" stop-opacity="0"/>
-    <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1480 0;0 0" dur="7s" repeatCount="indefinite"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="0 0;{w + 300} 0;0 0" dur="7s" repeatCount="indefinite"/>
   </linearGradient>
 </defs>
 <rect width="{w}" height="{h}" rx="24" fill="{t['bg']}"/>
 <g clip-path="url(#cardClip)">
   <rect x="12" y="12" width="{w - 24}" height="{h - 24}" rx="18" fill="{t['panel']}" fill-opacity="{t['panel_op']}" stroke="{t['panel_stroke']}" stroke-opacity="{t['panel_stroke_op']}" stroke-width="1"/>
   <rect x="12" y="12" width="{w - 24}" height="{h - 24}" rx="18" fill="none" stroke="url(#borderShimmer)" stroke-width="1.4"/>
-  <text x="42" y="38" font-size="11" letter-spacing="2" fill="{t['muted']}">DİL DAĞILIMI · {"tüm repolar (public + private)" if include_private else "tüm public repolar"}</text>
-  <text x="{w - 42}" y="38" text-anchor="end" font-size="12" fill="{t['muted']}">{bucket['emoji']} {bucket['label']}</text>
+  <text x="42" y="40" font-size="11" letter-spacing="2" fill="{t['muted']}">DİL DAĞILIMI</text>
+  <text x="{w - 42}" y="40" text-anchor="end" font-size="11" fill="{t['muted']}">{"public + private" if include_private else "public repolar"}</text>
 {body}
 </g>
 <rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="23" fill="none" stroke="{t['outer_stroke']}" stroke-opacity="{t['outer_op']}"/>
@@ -195,9 +203,8 @@ def build_svg(theme_name, langs, bucket, include_private=False):
 def main():
     totals, include_private = fetch_language_totals()
     langs = top_languages(totals)
-    bucket = get_time_bucket()
     for theme in ("dark", "light"):
-        svg = build_svg(theme, langs, bucket, include_private)
+        svg = build_svg(theme, langs, include_private)
         out_path = OUT_DIR / f"langs-{theme}.svg"
         out_path.write_text(svg, encoding="utf-8")
         print(f"wrote {out_path} ({len(langs)} languages, private={include_private})")
