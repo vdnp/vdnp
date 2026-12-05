@@ -7,19 +7,7 @@
 <br/>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=vdnp&theme=dracula&hide_border=true&background=0d1117" />
-    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=vdnp&theme=default&hide_border=true" />
-    <img alt="GitHub streak" src="https://streak-stats.demolab.com?user=vdnp&theme=dracula&hide_border=true" width="60%" />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=vdnp&theme=dracula&hide_border=true&bg_color=0d1117" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=vdnp&theme=juicy-fresh&hide_border=true" />
-    <img alt="Katkı grafiği" src="https://github-readme-activity-graph.vercel.app/graph?username=vdnp&theme=dracula&hide_border=true" width="100%" />
-  </picture>
+  <img alt="Katkı takvimi ve seriler" src="contrib.svg" width="100%">
 </p>
 
 </details>

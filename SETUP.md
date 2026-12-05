@@ -47,6 +47,15 @@ verisini kullanır. Ayarlar script'in başında:
 - `LANGS_STYLE`: `bars`, `donut`, `waffle`, `stacked`.
 - `CORE_SKILLS`: temel yetenekler listesi.
 
+### Katkı takvimi (`contrib.svg`)
+
+`scripts/generate_contrib_card.py` son bir yılın katkı takvimini, toplamı,
+şu anki/en uzun seriyi, en yoğun günü ve en aktif hafta gününü çizer.
+Profil reposuna (`vdnp/vdnp`) yapılan commit'ler hesaba katılmaz; bot'un
+otomatik güncellemeleri seriyi şişirmesin diye. Bot artık
+`github-actions[bot]` adına commit atar, yani bu commit'ler GitHub'ın kendi
+katkı grafiğinde de sayılmaz.
+
 ## 3) Spotify "Şu An Dinliyorum" (opsiyonel)
 
 Bu artık üçüncü parti bir servise değil, doğrudan senin kendi Spotify

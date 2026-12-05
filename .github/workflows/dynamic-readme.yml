@@ -86,12 +86,25 @@ jobs:
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
 
+      # Self-made contribution calendar + streaks (no third-party service).
+      # Commits to this profile repo are subtracted so bot refreshes don't count.
+      - name: Generate contribution card
+        run: python scripts/generate_contrib_card.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
+
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh bento & profile cards"
+          # Without this the action commits as the workflow's actor (you), so
+          # every refresh counted as your contribution and faked a daily streak.
+          commit_user_name: github-actions[bot]
+          commit_user_email: 41898282+github-actions[bot]@users.noreply.github.com
+          commit_author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           file_pattern: >-
-            bento.svg
+            bento.svg contrib.svg
             dark.svg light.svg
             activity-dark.svg activity-light.svg
             working-on-dark.svg working-on-light.svg
