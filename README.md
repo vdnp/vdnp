@@ -1,37 +1,10 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="light.svg">
-  <img alt="Yiğit Enes Kaya" src="dark.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="stats-light.svg">
-  <img alt="GitHub istatistikleri" src="stats-dark.svg" width="100%">
-</picture>
-
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="working-on-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="working-on-light.svg">
-    <img alt="Şu an üzerinde çalıştıklarım" src="working-on-dark.svg" width="49%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="langs-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="langs-light.svg">
-    <img alt="Dil dağılımı" src="langs-dark.svg" width="49%">
-  </picture>
+  <img alt="Yiğit Enes Kaya — GitHub profili" src="bento.svg" width="100%">
 </p>
 
 <details>
-<summary><b>📈 Detaylı aktivite</b></summary>
+<summary><b>📈 Katkı geçmişi</b></summary>
 <br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="activity-light.svg">
-  <img alt="Son GitHub aktivitesi" src="activity-dark.svg" width="100%">
-</picture>
 
 <p align="center">
   <picture>

@@ -35,6 +35,18 @@ Renk paleti tüm kartlarda ortak ve sabit: `scripts/theme.py` içindeki
 Kartlar Türkiye saatiyle 09:00–21:00 arası 3 saatte bir, bir de `scripts/`
 altında bir dosya değiştiğinde güncellenir.
 
+### Bento kartı (README'de görünen)
+
+`bento.svg`, `scripts/generate_bento_card.py` ile üretilir ve diğer kartların
+verisini kullanır. Ayarlar script'in başında:
+
+- `THEME_DAY` / `THEME_NIGHT`: gündüz `pastel`, gece `midnight` (Türkiye
+  saati, `DAY_HOURS` = 08–20). Diğer temalar: `aurora`, `nord`, `sunset`, `terminal`.
+- `FEATURE`: sağ üst kutu. `pixel` (masa + papağan), `heatmap`, `terminal`,
+  `gif` (`assets/bento.gif` koyarsan).
+- `LANGS_STYLE`: `bars`, `donut`, `waffle`, `stacked`.
+- `CORE_SKILLS`: temel yetenekler listesi.
+
 ## 3) Spotify "Şu An Dinliyorum" (opsiyonel)
 
 Bu artık üçüncü parti bir servise değil, doğrudan senin kendi Spotify

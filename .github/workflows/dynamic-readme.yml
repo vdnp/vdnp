@@ -73,11 +73,25 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
 
+      # The bento grid README.md shows: one SVG with intro, pixel-art scene,
+      # working-on, languages, Spotify, activity and core skills. Theme
+      # follows Türkiye time (pastel by day, midnight at night).
+      # The separate cards above are still generated, so switching back is easy.
+      - name: Generate bento card
+        run: python scripts/generate_bento_card.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAT: ${{ secrets.PRIVATE_REPO_PAT }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh hero, activity, working-on, languages & stats cards"
+          commit_message: "chore: refresh bento & profile cards"
           file_pattern: >-
+            bento.svg
             dark.svg light.svg
             activity-dark.svg activity-light.svg
             working-on-dark.svg working-on-light.svg
