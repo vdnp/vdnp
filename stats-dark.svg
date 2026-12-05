@@ -23,12 +23,12 @@
   <rect x="12" y="12" width="1156" height="126" rx="18" fill="none" stroke="url(#borderShimmer)" stroke-width="1.4"/>
   <text x="42" y="36" font-size="11" letter-spacing="2" fill="#94A3B8">GITHUB İSTATİSTİKLERİM</text>
   <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.5s" begin="0.20s" fill="freeze"/>
-    <text x="133.3" y="84" text-anchor="middle" font-size="30" font-weight="800" fill="#A78BFA">25</text>
-    <text x="133.3" y="108" text-anchor="middle" font-size="12.5" fill="#94A3B8">📦 Public Repos</text>
+    <text x="133.3" y="84" text-anchor="middle" font-size="30" font-weight="800" fill="#A78BFA">54</text>
+    <text x="133.3" y="108" text-anchor="middle" font-size="12.5" fill="#94A3B8">📦 Toplam Repo</text>
     <rect x="133.3" y="120" width="0" height="3" rx="1.5" fill="#A78BFA" opacity="0.85"><animate attributeName="x" values="133.3;115.3" dur="0.6s" begin="0.40s" fill="freeze"/><animate attributeName="width" values="0;36" dur="0.6s" begin="0.40s" fill="freeze"/></rect>
   </g>
   <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.5s" begin="0.32s" fill="freeze"/>
-    <text x="316.0" y="84" text-anchor="middle" font-size="30" font-weight="800" fill="#FBBF24">8</text>
+    <text x="316.0" y="84" text-anchor="middle" font-size="30" font-weight="800" fill="#FBBF24">12</text>
     <text x="316.0" y="108" text-anchor="middle" font-size="12.5" fill="#94A3B8">⭐ Toplam Yıldız</text>
     <rect x="316.0" y="120" width="0" height="3" rx="1.5" fill="#FBBF24" opacity="0.85"><animate attributeName="x" values="316.0;298.0" dur="0.6s" begin="0.52s" fill="freeze"/><animate attributeName="width" values="0;36" dur="0.6s" begin="0.52s" fill="freeze"/></rect>
   </g>
