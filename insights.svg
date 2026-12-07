@@ -31,7 +31,7 @@
 <line x1="584" y1="70" x2="584" y2="130" stroke="#8A8A8E" stroke-opacity="0.14"/>
 <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.50s" fill="freeze"/><text x="653" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#A3E635">3/7</text><text x="653" y="130" text-anchor="middle" font-size="12" fill="#8A8A8E">aktif gün</text></g>
 <line x1="722" y1="70" x2="722" y2="130" stroke="#8A8A8E" stroke-opacity="0.14"/>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.58s" fill="freeze"/><text x="791" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#BEF264">3</text><text x="791" y="130" text-anchor="middle" font-size="12" fill="#8A8A8E">aktif repo</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.58s" fill="freeze"/><text x="791" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#BEF264">2</text><text x="791" y="130" text-anchor="middle" font-size="12" fill="#8A8A8E">aktif repo</text></g>
 <line x1="860" y1="70" x2="860" y2="130" stroke="#8A8A8E" stroke-opacity="0.14"/>
 <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.66s" fill="freeze"/><text x="929" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#71717A">TypeScript</text><text x="929" y="130" text-anchor="middle" font-size="12" fill="#8A8A8E">en çok dil</text></g>
 <line x1="998" y1="70" x2="998" y2="130" stroke="#8A8A8E" stroke-opacity="0.14"/>
