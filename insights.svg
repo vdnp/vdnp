@@ -9,28 +9,27 @@
 <g clip-path="url(#outer)">
   <circle cx="160" cy="472" r="320" fill="url(#g1)"/>
   <circle cx="980" cy="0" r="320" fill="url(#g2)"/>
-<rect x="20" y="20" width="1140" height="128" rx="20" fill="#0B0B0C" fill-opacity="1" stroke="#FFFFFF" stroke-opacity="0.10"/><circle cx="44" cy="47" r="4" fill="#D9F99D"/><text x="56" y="51" font-size="11" letter-spacing="2" fill="#8A8A8E">BU HAFTA</text><text x="1138" y="51" text-anchor="end" font-size="11" fill="#8A8A8E">3 Ara – 9 Ara</text>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.25s" fill="freeze"/><text x="44" y="110" font-size="40" font-weight="800" fill="#EDEDED">9</text><text x="44" y="132" font-size="12" fill="#8A8A8E">katkı · geçen hafta 13</text><rect x="132" y="78" width="58" height="24" rx="12" fill="#A1A1AA" fill-opacity="0.16"/><text x="141" y="95" font-size="13" font-weight="800" fill="#A1A1AA">↓ %31</text></g>
-<rect x="270" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.9"><animate attributeName="height" values="0;20" dur="0.5s" begin="0.35s" fill="freeze"/><animate attributeName="y" values="115;95" dur="0.5s" begin="0.35s" fill="freeze"/></rect>
-<text x="285.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Per</text>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.75s" fill="freeze"/><text x="285.0" y="89" text-anchor="middle" font-size="10.5" fill="#EDEDED">2</text></g>
-<rect x="312" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.25"><animate attributeName="height" values="0;3" dur="0.5s" begin="0.42s" fill="freeze"/><animate attributeName="y" values="115;112" dur="0.5s" begin="0.42s" fill="freeze"/></rect>
-<text x="327.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Cum</text>
-<rect x="354" y="115" width="30" height="0" rx="5" fill="#EDEDED" fill-opacity="0.9"><animate attributeName="height" values="0;50" dur="0.5s" begin="0.49s" fill="freeze"/><animate attributeName="y" values="115;65" dur="0.5s" begin="0.49s" fill="freeze"/></rect>
-<text x="369.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Cmt</text>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.89s" fill="freeze"/><text x="369.0" y="59" text-anchor="middle" font-size="10.5" fill="#EDEDED">5</text></g>
-<rect x="396" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.9"><animate attributeName="height" values="0;10" dur="0.5s" begin="0.56s" fill="freeze"/><animate attributeName="y" values="115;105" dur="0.5s" begin="0.56s" fill="freeze"/></rect>
-<text x="411.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Paz</text>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.96s" fill="freeze"/><text x="411.0" y="99" text-anchor="middle" font-size="10.5" fill="#EDEDED">1</text></g>
-<rect x="438" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.25"><animate attributeName="height" values="0;3" dur="0.5s" begin="0.63s" fill="freeze"/><animate attributeName="y" values="115;112" dur="0.5s" begin="0.63s" fill="freeze"/></rect>
-<text x="453.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Pzt</text>
+<rect x="20" y="20" width="1140" height="128" rx="20" fill="#0B0B0C" fill-opacity="1" stroke="#FFFFFF" stroke-opacity="0.10"/><circle cx="44" cy="47" r="4" fill="#D9F99D"/><text x="56" y="51" font-size="11" letter-spacing="2" fill="#8A8A8E">BU HAFTA</text><text x="1138" y="51" text-anchor="end" font-size="11" fill="#8A8A8E">5 Ara – 11 Ara</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.25s" fill="freeze"/><text x="44" y="110" font-size="40" font-weight="800" fill="#EDEDED">7</text><text x="44" y="132" font-size="12" fill="#8A8A8E">katkı · geçen hafta 12</text><rect x="132" y="78" width="58" height="24" rx="12" fill="#A1A1AA" fill-opacity="0.16"/><text x="141" y="95" font-size="13" font-weight="800" fill="#A1A1AA">↓ %42</text></g>
+<rect x="270" y="115" width="30" height="0" rx="5" fill="#EDEDED" fill-opacity="0.9"><animate attributeName="height" values="0;50" dur="0.5s" begin="0.35s" fill="freeze"/><animate attributeName="y" values="115;65" dur="0.5s" begin="0.35s" fill="freeze"/></rect>
+<text x="285.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Cmt</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.75s" fill="freeze"/><text x="285.0" y="59" text-anchor="middle" font-size="10.5" fill="#EDEDED">5</text></g>
+<rect x="312" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.9"><animate attributeName="height" values="0;10" dur="0.5s" begin="0.42s" fill="freeze"/><animate attributeName="y" values="115;105" dur="0.5s" begin="0.42s" fill="freeze"/></rect>
+<text x="327.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Paz</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.82s" fill="freeze"/><text x="327.0" y="99" text-anchor="middle" font-size="10.5" fill="#EDEDED">1</text></g>
+<rect x="354" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.25"><animate attributeName="height" values="0;3" dur="0.5s" begin="0.49s" fill="freeze"/><animate attributeName="y" values="115;112" dur="0.5s" begin="0.49s" fill="freeze"/></rect>
+<text x="369.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Pzt</text>
+<rect x="396" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.25"><animate attributeName="height" values="0;3" dur="0.5s" begin="0.56s" fill="freeze"/><animate attributeName="y" values="115;112" dur="0.5s" begin="0.56s" fill="freeze"/></rect>
+<text x="411.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Sal</text>
+<rect x="438" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.9"><animate attributeName="height" values="0;10" dur="0.5s" begin="0.63s" fill="freeze"/><animate attributeName="y" values="115;105" dur="0.5s" begin="0.63s" fill="freeze"/></rect>
+<text x="453.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Çar</text>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="1.03s" fill="freeze"/><text x="453.0" y="99" text-anchor="middle" font-size="10.5" fill="#EDEDED">1</text></g>
 <rect x="480" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.25"><animate attributeName="height" values="0;3" dur="0.5s" begin="0.70s" fill="freeze"/><animate attributeName="y" values="115;112" dur="0.5s" begin="0.70s" fill="freeze"/></rect>
-<text x="495.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Sal</text>
-<rect x="522" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.9"><animate attributeName="height" values="0;10" dur="0.5s" begin="0.77s" fill="freeze"/><animate attributeName="y" values="115;105" dur="0.5s" begin="0.77s" fill="freeze"/></rect>
-<text x="537.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Çar</text>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="1.17s" fill="freeze"/><text x="537.0" y="99" text-anchor="middle" font-size="10.5" fill="#EDEDED">1</text></g>
+<text x="495.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Per</text>
+<rect x="522" y="115" width="30" height="0" rx="5" fill="#A3E635" fill-opacity="0.25"><animate attributeName="height" values="0;3" dur="0.5s" begin="0.77s" fill="freeze"/><animate attributeName="y" values="115;112" dur="0.5s" begin="0.77s" fill="freeze"/></rect>
+<text x="537.0" y="132" text-anchor="middle" font-size="11" fill="#8A8A8E">Cum</text>
 <line x1="584" y1="70" x2="584" y2="130" stroke="#8A8A8E" stroke-opacity="0.14"/>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.50s" fill="freeze"/><text x="653" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#A3E635">4/7</text><text x="653" y="130" text-anchor="middle" font-size="12" fill="#8A8A8E">aktif gün</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.50s" fill="freeze"/><text x="653" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#A3E635">3/7</text><text x="653" y="130" text-anchor="middle" font-size="12" fill="#8A8A8E">aktif gün</text></g>
 <line x1="722" y1="70" x2="722" y2="130" stroke="#8A8A8E" stroke-opacity="0.14"/>
 <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.58s" fill="freeze"/><text x="791" y="108" text-anchor="middle" font-size="22" font-weight="800" fill="#BEF264">1</text><text x="791" y="130" text-anchor="middle" font-size="12" fill="#8A8A8E">aktif repo</text></g>
 <line x1="860" y1="70" x2="860" y2="130" stroke="#8A8A8E" stroke-opacity="0.14"/>
