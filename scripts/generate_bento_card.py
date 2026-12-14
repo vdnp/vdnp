@@ -37,8 +37,8 @@ GITHUB_USERNAME = "vdnp"
 THEME_DAY = "pastel"
 THEME_NIGHT = "midnight"
 MODE = "dark"            # which variant of the theme to use
-DAY_HOURS = (8, 20)      # Türkiye local time; the schedule runs 09–21, so
-                         # 09/12/15/18 → day, 21 → night (until 09 next day)
+DAY_HOURS = (8, 20)      # Türkiye local time; the hourly schedule (07:23–00:23)
+                         # flips to day at 08:23 and to night at 20:23
 LOCAL_TZ = timezone(timedelta(hours=3))  # Europe/Istanbul, no DST
 FEATURE = "pixel"
 LANGS_STYLE = "bars"

@@ -2,9 +2,13 @@ name: Dynamic README
 
 on:
   schedule:
-    # 06,09,12,15,18 UTC = 09:00–21:00 Türkiye time, every 3 hours.
-    # Nothing runs overnight, so the history isn't filled with bot commits.
-    - cron: "0 6-18/3 * * *"
+    # Hourly at :23, 04–21 UTC = 07:23–00:23 Türkiye time; nothing overnight.
+    # GitHub's scheduler is best-effort: runs at :00 get delayed for hours or
+    # dropped under load (the old "0 6-18/3" ran ~once a day, hours late), so
+    # we use an off-peak minute and run often enough that a dropped run or two
+    # only means a slightly older card — and the day/night theme still flips
+    # close to the right time.
+    - cron: "23 4-21 * * *"
   workflow_dispatch: {}
   # Regenerate right away when the card scripts or this workflow change.
   # (The bot's own commit uses GITHUB_TOKEN, so it doesn't re-trigger this.)
@@ -16,6 +20,11 @@ on:
 
 permissions:
   contents: write
+
+# A push-triggered run and a scheduled one must not race to commit the cards.
+concurrency:
+  group: dynamic-readme
+  cancel-in-progress: false
 
 jobs:
   update:

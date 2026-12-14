@@ -2,8 +2,13 @@
 
 Profil README'si `scripts/` altındaki Python dosyalarıyla üretilen dört SVG
 karttan oluşuyor. `.github/workflows/dynamic-readme.yml` bunları Türkiye
-saatiyle 09:00–21:00 arası 3 saatte bir (ve `scripts/` değiştiğinde hemen)
+saatiyle 07:00–00:00 arası her saat :23'te (ve `scripts/` değiştiğinde hemen)
 yeniden üretip `github-actions[bot]` adına commit'liyor.
+
+GitHub zamanlanmış çalıştırmaları garanti etmez; yoğun saatlerde bazılarını
+geciktirir ya da atlar. Saat başı çalıştırma bu yüzden: biri atlansa bile
+kartlar (Spotify, aktivite, gündüz/gece teması) en fazla birkaç saat eski
+kalır. Hemen güncellemek için Actions → Dynamic README → **Run workflow**.
 
 ## 1) Tek zorunlu adım: Actions'a yazma izni ver
 
