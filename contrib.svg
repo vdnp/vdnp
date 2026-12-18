@@ -18,8 +18,8 @@
   <rect x="20" y="20" width="1140" height="327" rx="20" fill="none" stroke="url(#shimmer)" stroke-width="1.3"/>
   <circle cx="44" cy="47" r="4" fill="#A5F3FC"/>
   <text x="56" y="51" font-size="11" letter-spacing="2" fill="#B4AECB">KATKI TAKVİMİ</text>
-  <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.25s" fill="freeze"/><text x="150" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#C4B5FD">595</text><text x="150" y="118" text-anchor="middle" font-size="12.5" fill="#B4AECB">katkı · son 1 yıl</text></g>
-  <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.33s" fill="freeze"/><text x="370" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#BBF7D0">0 gün</text><text x="370" y="118" text-anchor="middle" font-size="12.5" fill="#B4AECB">şu anki seri</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.25s" fill="freeze"/><text x="150" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#C4B5FD">598</text><text x="150" y="118" text-anchor="middle" font-size="12.5" fill="#B4AECB">katkı · son 1 yıl</text></g>
+  <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.33s" fill="freeze"/><text x="370" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#BBF7D0">1 gün</text><text x="370" y="118" text-anchor="middle" font-size="12.5" fill="#B4AECB">şu anki seri</text></g>
   <line x1="260" y1="70" x2="260" y2="124" stroke="#B4AECB" stroke-opacity="0.14"/>
   <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0.41s" fill="freeze"/><text x="590" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#FDE68A">12 gün</text><text x="590" y="118" text-anchor="middle" font-size="12.5" fill="#B4AECB">en uzun seri</text></g>
   <line x1="480" y1="70" x2="480" y2="124" stroke="#B4AECB" stroke-opacity="0.14"/>
@@ -412,7 +412,7 @@
   <rect x="1090" y="214" width="15" height="15" rx="3.5" fill="#A5F3FC" fill-opacity="1.00" opacity="0"><title>15 Ara 2026: 11</title><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.05s" fill="freeze"/></rect>
   <rect x="1090" y="233" width="15" height="15" rx="3.5" fill="#FFFFFF" fill-opacity="0.12" opacity="0"><title>16 Ara 2026: 0</title><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.06s" fill="freeze"/></rect>
   <rect x="1090" y="252" width="15" height="15" rx="3.5" fill="#FFFFFF" fill-opacity="0.12" opacity="0"><title>17 Ara 2026: 0</title><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.07s" fill="freeze"/></rect>
-  <rect x="1090" y="271" width="15" height="15" rx="3.5" fill="#FFFFFF" fill-opacity="0.12" opacity="0"><title>18 Ara 2026: 0</title><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.08s" fill="freeze"/></rect>
+  <rect x="1090" y="271" width="15" height="15" rx="3.5" fill="#C4B5FD" fill-opacity="0.76" opacity="0"><title>18 Ara 2026: 3</title><animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.08s" fill="freeze"/></rect>
   <rect x="897.5" y="173" width="21" height="21" rx="6" fill="none" stroke="#FBCFE8" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.6s" repeatCount="indefinite"/><animate attributeName="stroke-width" values="1;3;1" dur="1.8s" begin="1.6s" repeatCount="indefinite"/></rect>
   <rect x="100" y="173" width="19" height="135" rx="5" fill="#A5F3FC" opacity="0"><animate attributeName="opacity" keyTimes="0;0.0249;0.0399;0.0849;1" values="0;0;0.22;0;0" dur="12.0s" begin="1.6s" repeatCount="indefinite"/></rect>
   <rect x="120" y="173" width="19" height="135" rx="5" fill="#A5F3FC" opacity="0"><animate attributeName="opacity" keyTimes="0;0.0371;0.0521;0.0971;1" values="0;0;0.22;0;0" dur="12.0s" begin="1.6s" repeatCount="indefinite"/></rect>
